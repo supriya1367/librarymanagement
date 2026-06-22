@@ -1,3 +1,9 @@
+import shutil
+import os
+
+# Define project name
+project_name = 'LibraryInventorySystem'
+os.makedirs(project_name, exist_ok=True)
 import sqlite3
 import pandas as pd
 
@@ -29,6 +35,12 @@ class LibraryDB:
         except sqlite3.IntegrityError:
             return False
 
+    def delete_book(self, isbn):
+        cursor = self.conn.cursor()
+        cursor.execute('DELETE FROM books WHERE isbn = ?', (isbn,))
+        self.conn.commit()
+        return cursor.rowcount > 0
+        
     def get_all_books(self):
         return pd.read_sql_query('SELECT * FROM books', self.conn)
 
